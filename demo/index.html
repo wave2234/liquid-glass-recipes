@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三块玻璃 · Three Glasses Demo</title>
+<style>
+  /* 背景自带彩色渐变 + 细条纹图案：折射效果只有在"有图案"的背景上才看得见 */
+  body{
+    margin:0; min-height:100vh; display:grid; gap:26px;
+    place-content:center; padding:28px;
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,.13) 0 2px, transparent 2px 26px),
+      radial-gradient(60% 50% at 20% 15%, #ffd9a0 0%, transparent 60%),
+      radial-gradient(50% 60% at 85% 25%, #9ec8ff 0%, transparent 55%),
+      radial-gradient(70% 60% at 60% 90%, #ffb3c8 0%, transparent 60%),
+      conic-gradient(from 200deg at 50% 50%, #34405c, #6b4f6e, #2e5450, #34405c);
+    background-attachment: fixed;
+    font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  .card{ width:min(330px,82vw); padding:22px; color:#16130f; }
+  .card b{ font-size:1.05rem; }
+  .card small{ color:#3a3226; }
+
+  /* ── 1. 毛玻璃 clear glass ── */
+  .clear{
+    background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.10));
+    -webkit-backdrop-filter:blur(14px) saturate(1.6);
+    backdrop-filter:blur(14px) saturate(1.6);
+    border:1px solid rgba(255,255,255,.35); border-radius:18px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 24px rgba(20,30,50,.12);
+  }
+  /* ── 2. 磨砂玻璃 frosted glass ── */
+  .frost{
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"),
+      linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.42));
+    -webkit-backdrop-filter:blur(22px) saturate(1.35);
+    backdrop-filter:blur(22px) saturate(1.35);
+    border:1px solid rgba(255,255,255,.5); border-radius:18px;
+  }
+  /* ── 3. 液态玻璃 liquid glass ── */
+  .liquid{
+    background:
+      radial-gradient(130% 78% at 16% -14%,rgba(255,255,255,.28),transparent 56%),
+      linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.09) 46%,rgba(255,255,255,.15));
+    -webkit-backdrop-filter:blur(3px) saturate(1.55);
+    backdrop-filter:blur(3px) saturate(1.55);
+    -webkit-backdrop-filter:url(#lens) blur(2px) saturate(1.55);
+    backdrop-filter:url(#lens) blur(2px) saturate(1.55);
+    border:1px solid rgba(255,255,255,.34); border-radius:22px;
+    box-shadow:inset 0 1.5px 1px -.5px rgba(255,255,255,.62),
+               inset 0 -1.5px 1px -.5px rgba(24,32,46,.22),
+               0 10px 30px rgba(18,28,44,.15);
+    transition: transform .34s cubic-bezier(.34,1.56,.64,1);
+  }
+  .liquid:active{ transform:scale(.965); }
+</style></head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <filter id="lens" x="-20%" y="-20%" width="140%" height="140%"
+            color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.009 0.015"
+                    numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="26"
+                         xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs></svg>
+  <div class="card clear"><b>毛玻璃 · Clear</b><br><small>通透亮面：中模糊、薄纱、一线顶光。</small></div>
+  <div class="card frost"><b>磨砂玻璃 · Frosted</b><br><small>乳白哑光：大模糊、厚纱、SVG 噪点颗粒。</small></div>
+  <div class="card liquid"><b>液态玻璃 · Liquid</b><br><small>看背后的条纹——它们是弯的。按住我试试回弹。</small></div>
+</body></html>
